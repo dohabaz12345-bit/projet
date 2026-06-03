@@ -1,0 +1,38 @@
+# ============================================================
+# 10 commandes de test CLI obligatoires
+# ============================================================
+
+# 1) Aide
+./annuaire -aide
+
+# 2) Ajout reussi
+echo "Martin
+Pierre
+R000000001
+IDSD
+pierre.martin@uca.ma
+16.5" | ./annuaire -ajouter
+
+# 3) Recherche reussie par CNE
+printf "CNE\nR123456789\n" | ./annuaire -rechercher
+
+# 4) Modification reussie
+printf "moyenne\nR123456789\n17.00\n" | ./annuaire -modifier
+
+# 5) Suppression reussie
+printf "R000000001\n" | ./annuaire -supprimer
+
+# 6) Tri par nom
+./annuaire -trier alpha
+
+# 7) Tri par moyenne
+./annuaire -trier moyenne
+
+# 8) Commande invalide (flag inconnu) -> stderr + code != 0
+./annuaire -badFlag 2>&1; echo "code retour: $?"
+
+# 9) Commande invalide (trier sans critere) -> stderr + code != 0
+./annuaire -trier 2>&1; echo "code retour: $?"
+
+# 10) Export sauvegarde
+./annuaire -export output/sauvegarde.csv
